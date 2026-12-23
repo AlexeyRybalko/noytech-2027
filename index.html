@@ -81,6 +81,8 @@ footer{text-align:right;font-size:max(.84em,15px);font-weight:650;margin-top:1.6
 .open button{margin-bottom:calc(44px + 2.5%)}.open .hint{display:none}
 .open .gift{left:76%;width:min(45%,69svh);top:52%}
 h1 span{display:block}
+h1 .bang{display:inline-block;position:relative;font-style:normal;height:.744em;vertical-align:-.012em;overflow:hidden;-webkit-text-fill-color:transparent;-webkit-text-stroke:0}
+h1 .bang::after{content:"";position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);width:.15em;background:linear-gradient(currentColor 0 69%,transparent 69% 81%,currentColor 81%)}
 .open :is(h1 span,p,footer){animation:appear .84s var(--ease) both;animation-delay:var(--reveal,0s)}
 .open .complete :is(h1 span,p,footer){animation:none}
 @keyframes appear{from{opacity:0;transform:translate(-28px,13px)}to{opacity:1;transform:none}}
@@ -174,7 +176,7 @@ html:has(#inspect[open]){overflow:hidden}
 </button>
 </div>
 <article id="letter" aria-live="polite">
-<h1><span>Пусть в новом году</span> <span>всё важное будет</span> <span>ближе!</span></h1>
+<h1><span>Пусть в новом году</span> <span>всё важное будет</span> <span>ближе<i class="bang">!</i></span></h1>
 <p>Мир огромен. Но каждый день вместе с вами мы делаем его немного ближе, соединяя страны, города, бизнес и людей.</p>
 <p>Вместе мы открываем новые рынки, прокладываем маршруты и превращаем расстояния в возможности.</p>
 <p>Пусть в 2027 году перемены ведут к новым достижениям, смелые планы воплощаются в жизнь, а рядом всегда будут те, с кем хочется разделить успех.</p>
