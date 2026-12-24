@@ -167,17 +167,27 @@ html:has(#inspect[open]){overflow:hidden}
 @media(max-height:540px) and (orientation:landscape){
  .hint{margin-top:0;font-size:clamp(16px,4.7svh,22px);min-height:32px}
 }
-.invite{width:1.55em;height:1.72em;translate:0 calc(20% + .12em);flex:none;margin-left:.24em;overflow:visible;color:var(--gesture-ink);pointer-events:none}
-.ripple{opacity:0;stroke:#c5861e;stroke-width:1.25}
+.invite{position:absolute;left:100%;top:50%;width:1.55em;height:1.72em;translate:0 calc(-30% + .12em);margin-left:.24em;overflow:visible;color:#845b39;pointer-events:none}
+.click{opacity:.68}
+.invite .mouse{transform-origin:14px 12px;transform:scale(.84)}
+.ripple{opacity:0;stroke:#c18519;stroke-width:1.55;vector-effect:non-scaling-stroke}
 .click,.ripple{transform-origin:14px 12px}
 @media(prefers-reduced-motion:no-preference){
- .intro.closed .invite{animation:warmup .82s 2.18s ease-in-out both}
- .intro.closed .click{animation:invite-press 5.8s 3s ease-in-out infinite}
- .intro.closed .ripple{animation:invite-wave 5.8s 3.26s ease-out infinite}
- .intro.closed .echo{animation-delay:3.52s}
+ .intro.closed .click{animation:invite-press 8.6s 2.2s ease-in-out infinite both}
+ .intro.closed .ripple{animation:invite-wave 8.6s 3.32s cubic-bezier(.2,.52,.36,1) infinite both}
+ .intro.closed .echo{animation-delay:3.72s}
 }
-@keyframes invite-press{0%,12%,100%{transform:none}5%{transform:scale(.82)}}
-@keyframes invite-wave{0%{opacity:0;transform:scale(.15)}3%{opacity:.98;stroke:#bf8117}14%{opacity:.78;stroke:#e5aa37}25%,100%{opacity:0;stroke:#ffda79;transform:scale(1.2)}}
+@keyframes invite-press{
+ 0%,32%,100%{opacity:0;transform:none}
+ 9%,11%,18%{opacity:.68;transform:none}
+ 14%{opacity:.76;transform:scale(.83)}
+}
+@keyframes invite-wave{
+ 0%{opacity:0;transform:scale(.24)}
+ 2%{opacity:1;stroke:#b67911}
+ 10%{opacity:.92;stroke:#df9e23}
+ 21%,100%{opacity:0;stroke:#ffd76b;transform:scale(1.48)}
+}
 .gesture{display:block;overflow:visible}
 .touch,.remind{display:none}
 .swipe{stroke-width:1;opacity:.55}
