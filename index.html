@@ -4433,14 +4433,16 @@ for(const [along,across,height] of [[3.31,.68,.77],[3.19,.24,.92],[3.61,.14,.79]
  if(soil)$x(e,i,x,soil.point.y-.036,z,height,true);
 }
 
-// Miniature firs, boulders and windblown snow on both sides of the ridge.
-for(const [angle,radius,size] of [[-1.28,3.95,.68],[-1.11,4.18,.49],[-.91,4.19,.60],[-.78,4.21,.43],[-1.18,2.88,.62],[-.94,2.92,.51]]){
+// Snow-covered rocks on both slopes, miniature firs only on the inner slope.
+for(const [angle,radius,size] of [[-1.28,3.95],[-1.11,4.18],[-.91,4.19],[-.78,4.21],[-1.18,2.88,.62],[-.94,2.92,.51]]){
  const x=radius*Gt(angle),z=radius*Pt(angle);
  const hit=new Fs(new Ai(x,4,z),new Ai(0,-1,0)).intersectObject(n,false)[0];
  if(!hit)continue;
  const y=hit.point.y;
- he(i,Ht,x,y-.029,z,.21,.115,.20);
- $x(e,i,x,y+.006,z,size,false);
+ if(size){
+  he(i,Ht,x,y-.029,z,.21,.115,.20);
+  $x(e,i,x,y+.006,z,size,false);
+ }
  for(const sign of [-1,1]){
   const bx=x-sign*.19*Pt(angle),bz=z+sign*.19*Gt(angle);
   const size=.102+.038*Pt(bx*18+bz*4);
