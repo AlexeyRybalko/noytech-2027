@@ -2,7 +2,7 @@
 <html lang="ru" class="closed">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('starting')</script>
+<script>document.documentElement.classList.add('starting');if('CSSPropertyRule' in window)document.documentElement.classList.add('gold-light')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f1ee">
 <title>Noytech · С Новым годом и Рождеством!</title>
@@ -199,16 +199,32 @@ html:has(#inspect[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  @supports (background-clip:text) or (-webkit-background-clip:text){
   .intro.closed .hint-copy{
-   background:linear-gradient(108deg,#67452f 37%,#95622c 44%,#ab752d 48.8%,#edbb5b 50%,#ab752d 51.2%,#95622c 56%,#67452f 63%) 100% 50% / 270% 100% no-repeat;
+   background:
+    radial-gradient(ellipse 20% 75% at var(--glint-left,16%) var(--glint-high,32%),#f7bc53ad,transparent),
+    radial-gradient(ellipse 22% 90% at var(--glint-mid,48%) var(--glint-low,90%),#ffd16aaf,transparent),
+    radial-gradient(ellipse 21% 80% at var(--glint-right,86%) var(--glint-top,12%),#f7b348b3,transparent),
+    linear-gradient(172deg,#61422e,#80522b 53%,#61402c);
    background-clip:text;-webkit-background-clip:text;color:transparent;
-   animation:gild 8.6s 1.4s cubic-bezier(.36,.03,.64,.97) infinite
+  }
+  .intro.closed.gold-light .hint-copy{
+   animation:gold-left 5.3s -1.6s ease-in-out infinite alternate,
+             gold-middle 6.7s -5.3s ease-in-out infinite alternate,
+             gold-right 4.9s -2.4s ease-in-out infinite alternate
   }
  }
  .open.live .gift button:not(:active) .remind{display:block;animation:nudge 21s 5s ease-in-out infinite}
  .remind .device{transform-origin:center;animation:swish 21s 5s ease-in-out infinite}
 }
-@media(forced-colors:active){.intro.closed .hint-copy{background:none;color:ButtonText;animation:none}}
-@keyframes gild{0%{background-position:100% 50%}65%,100%{background-position:0 50%}}
+@media(forced-colors:active){.intro.closed .hint-copy,.intro.closed.gold-light .hint-copy{background:none;color:ButtonText;animation:none}}
+@property --glint-left{syntax:"<percentage>";inherits:false;initial-value:16%}
+@property --glint-high{syntax:"<percentage>";inherits:false;initial-value:32%}
+@property --glint-mid{syntax:"<percentage>";inherits:false;initial-value:48%}
+@property --glint-low{syntax:"<percentage>";inherits:false;initial-value:90%}
+@property --glint-right{syntax:"<percentage>";inherits:false;initial-value:86%}
+@property --glint-top{syntax:"<percentage>";inherits:false;initial-value:12%}
+@keyframes gold-left{from{--glint-left:5%;--glint-high:35%}to{--glint-left:27%;--glint-high:114%}}
+@keyframes gold-middle{from{--glint-mid:62%;--glint-low:110%}to{--glint-mid:42%;--glint-low:27%}}
+@keyframes gold-right{from{--glint-right:73%;--glint-top:-10%}to{--glint-right:96%;--glint-top:64%}}
 @keyframes nudge{0%,23%,100%{opacity:0}5%,17%{opacity:.86}}
 @keyframes swish{0%,5%,17%,100%{transform:none}7%,12%{transform:translateX(-11px) rotate(-5deg);transform-origin:center}9.5%,14.5%{transform:translateX(11px) rotate(5deg);transform-origin:center}}
 </style>
