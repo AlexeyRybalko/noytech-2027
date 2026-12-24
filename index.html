@@ -4217,7 +4217,7 @@ if(!ce||g%2===0)beacon(e,x,.11,(m+.026)*a,.215,0xffac4e,.48)}let c=(g,x,m,p,y)=>
  beacon(e,-1.69,.105,.369*side,.23,0xffb665,.44);
 }
 let o=0;return{plane:e,animate(a){let l=Math.max(0,a-o);o=a,n.forEach((u,f)=>u.rotation.x-=Math.min(Qt*.72,l*(39.2+f*.73)));let c=a%2.46,h=Math.exp(-(((c-.58)/.084)**2))+.63*Math.exp(-(((c-.826)/.072)**2));s.forEach(u=>u.material.opacity=.035+h)}}}function Jx(i,t,e,n,s,r){let o=Gt(t),a=Pt(t),l=.038+.017*Pt(r)+.013*Gt(r*3);for(let c=0;c<=1;c++){let h=[],u=[],f=ce?6:10,d=c?[[.18,.27,.11],[.57,.356,.16],[.881,.269,.128],[.987,.148,.073],[1.028,.011,.012]]:[[.08,.214,.14],[.52,.392,.148],[.944,.293,.123],[1.107,.046,.017]];for(let x=0;x<d.length;x++)for(let m=0;m<f;m++){let[p,y,M]=d[x],_=We*m/f,w=p*e*(1+.063*Gt(3*_+r)),A=Pt(_)*y*e*(1+.18*Pt(r+_)),R=n+.088*(1-p)-l*p*p+c*(.019+.009*Gt(r*7));h.push(w*o-a*A,R+Gt(_)*M*e+.005*Pt(r+2*_),w*a+o*A);let I=x*f+m,T=x*f+(m+1)%f;x&&u.push(I-f,T-f,I,I,T-f,T)}let g=new ae;g.setAttribute("position",new $t(h,3)),g.setIndex(u),g.computeVertexNormals(),se(i,g,c?s%2?15529471:16382975:1987171)}}function $x(i,t,e,n,s,r,o=!1){let a=De(t,e,n,s,xe()*6),l=r*(.98+.122*Pt(13*e+s));a.scale.set(l,r,l),re(a,6574665,0,.068,0,.052,.44,.028,8),ui(a,0,.037,0,.79,.72);
-if(o){treeSites.push([e,n+.05,s,r*.56]);beacon(a,0,.11,.08,.94,0xffad43,.28)}
+if(o){treeSites.push([e,n+.05,s,r*.56]);beacon(a,0,.11,.08,.94,0xffad43,.19)}
 for(let c=0;c<5;c++){let h=ce?24:36,u=.232-c*.033,f=.109+c*.159,d=xe()*We,g=10-c;for(let x=0;x<g;x++){let m=x*We/g+d,p=u*(1.16+.14*Gt(5*m+c)+.08*Pt(e*17+x*4)),y=f+.032+.017*Pt(m*4+e);Jx(a,m,p,y,c,m*7+e),x%3===0&&Dn(a,.71*p*Gt(m),y+.048,.71*p*Pt(m),p*.27,.021,p*.26);for(let M of[-1,1]){let _=m+M*.21,w=p*(1.03+.09*Pt(x*51+e));Lt(a,2380644,[.63*p*Gt(m),y,.63*p*Pt(m)],[w*Gt(_),y-.054,w*Pt(_)],.0105,4)}}for(let x=0;x<=1;x++){let m=[],p=[],y=x?[[.04,.305],[.31,.188],[.83,.078],[1,.035],[.96,.014],[.66,.015]]:[[.14,.24],[.85,.05],[1,0],[.86,-.026],[.08,.01]];for(let[_,[w,A]]of y.entries())for(let R=0;R<h;R++){let I=R/h*We,T=Math.cos(I*9+d)*.5+.5,b=u*w*(1+T*.138+.063*Gt(5*I));m.push(Gt(I)*b,f+A*(c===4?.88:1)-T*.04*w+Pt(I*3)*.016*w,Pt(I)*b);let E=_*h+R,U=_*h+(R+1)%h;_&&p.push(E-h,U-h,E,E,U-h,U)}let M=new ae;M.setAttribute("position",new $t(m,3)),M.setIndex(p),M.computeVertexNormals(),se(a,M,x?Ht:2249322)}if(o)for(let x=0;x<7;x++){let m=x*We/7+c*2,p=Gt(m)*u*1.213,y=Pt(m)*u*1.213,M=(c+x)%3!==0;if(he(a,M?Sn:(c+x)%2?13935444:367301,p,f-.009,y,M?.014:.025),M||(re(a,12163155,p,f+.015,y,.009,.012,.008,8),he(a,Ht,p-.008,f+.001,y+.017,.005)),M){let _=Ue(a,p+.018*Gt(m),f-.009,y+.018*Pt(m),.206,16753978);i.push([_,m+d+c*2,.206])}}}}
 // Keep the buried feet of mountains and snow banks inside the terrain shell.
 function tuckSnowFoot(terrain,x,y,z,weight){
@@ -4401,7 +4401,15 @@ function Kx(i,terrain){
  se(i,geo,0xffffff).userData.ridgeColors=true;
 }
 
-function Qx(i,t){let e=[Ee(16759648),Ee(16767892),Ee(16772547)],n=[],s=new Jt(5665934),r=[[-3.26,-2.36,1.42,.307],[-2.85,-2.79,1.824,.39],[-2.27,-2.87,2.25,.408],[-1.69,-2.99,2.568,.392],[-1.169,-3.29,1.886,.52],[-.533,-3.419,1.488,.429],[-2.671,-2.202,1.362,.416],[-2.025,-2.361,1.718,.427],[-1.23,-2.274,1.228,.389],[-.217,-2.846,1.909,.333]];
+function Qx(i,t){
+const panes=[],starts=[];
+function shine(block,pane,face,delay){
+ const point=pane.position.clone();
+ point[face%2?'x':'z']+=face===0||face===3?.013:-.013;
+ point.applyQuaternion(block.quaternion).add(block.position);
+ panes.push(point.x,point.y,point.z);starts.push(delay);
+}
+let e=[Ee(16759648),Ee(16767892),Ee(16772547)],n=[],s=new Jt(5665934),r=[[-3.26,-2.36,1.42,.307],[-2.85,-2.79,1.824,.39],[-2.27,-2.87,2.25,.408],[-1.69,-2.99,2.568,.392],[-1.169,-3.29,1.886,.52],[-.533,-3.419,1.488,.429],[-2.671,-2.202,1.362,.416],[-2.025,-2.361,1.718,.427],[-1.23,-2.274,1.228,.389],[-.217,-2.846,1.909,.333]];
 // Extend the skyline on the former mountain sites, leaving the railway clear.
 const cityInfill=[[-2.35,-3.52,2.32,.36],[-.88,-3.84,2.44,.36],[.05,-3.51,2.02,.37]];
 let citySeed;
@@ -4421,15 +4429,26 @@ Y(x,m,0,(d-drop)/2,0,g,d+drop,g),Y(x,qe,0,d,0,g+.022,.058,g+.022);ui(x,0,p+.923,
 for(let floor=1;.109-floor*.118>lowest+.91+.046;floor++)for(let face=0;face<4;face++)for(let col=0;col<3;col++){
   const y=.109-floor*.118, lit=Pt(u*17+f*62+floor*83+face*45+col*13);
   const xFace=face%2,side=face===0||face===3?1:-1;
-  Y(x,lit>.43?e[(floor+face+col)%3]:7903674,
+  const lowerPane=Y(x,lit>.43?e[(floor+face+col)%3]:7903674,
     xFace?side*g*.504:g*(col-1)*.31,y,
-    xFace?g*(col-1)*.30:side*g*.504,xFace?.012:g*.218,.046,xFace?g*.194:.012);
+    xFace?g*(col-1)*.30:side*g*.504,xFace?.012:g*.218,.046,xFace?g*.194:.012);if(lit>.43)shine(x,lowerPane,face,.1);
 }
 for(let y=.109;y<d-.06;y+=.118)for(let M of[0,1,2,3])for(let _=0;_<3;_++){let w=xe(),A=.33+.098*Pt(u*17+y*21+M),R=w<A?e[Math.floor(3*w/A)]:7903674,I=Y(x,R,M%2?(M===1?-1:1)*g*.504:g*(_-1)*.31,y,M%2?g*(_-1)*.3:(M===0?1:-1)*g*.504,M%2?.012:g*.218,.046,M%2?g*.194:.012);if(w>=A&&w<A+.16&&!(M===0&&d>1.7&&y>d-.62)){
- const group=Math.floor(w*97)%3;
+ const group=Math.floor(w*97)%3;shine(x,I,M,.18+.155*group);
  eveningPane(I,[0xffbd63,0xe89c50,0xffdb94][group],.18+.155*group);
 }
-if(M===0&&d>1.7&&y>d-.62&&_===Math.floor((y*9+u*17+90)%3)){let T=w<A,b=e[Math.floor(3*w)].color,E=Ee(16777215);E.color.copy(T?b:s);let U=De(x);U.userData.moving=!0,U.add(I),I.material=E;let B=Ue(x,I.position.x,y,g*.52,.194,16751926);B.material.opacity=T?.32:0,n.push({pane:E,halo:B,on:T,tint:b})}else w<A&&M===0&&(Ue(x,I.position.x,y,g*.52,.184,16751926).material.opacity=.29)}}rf=citySeed;let o=n.filter(u=>u.on).length,a=6+Math.random()*5,l=-1,c,h=3;return u=>{if(u<a||n.length<2)return;if(!c){let g=n.filter(p=>p.on).length,x=g<=o-2||g<o+2&&Math.random()<.54,m=n.filter((p,y)=>y!==l&&p.on!==x);c=m[Math.floor(Math.random()*m.length)]??n[(l+1)%n.length],l=n.indexOf(c),h=2.6+Math.random()*1.7}let f=le.smootherstep(u-a,0,h),d=c.on?1-f:f;c.pane.color.copy(s).lerp(c.tint,d),c.halo.material.opacity=.32*d,f===1&&(c.on=!c.on,c=void 0,a=u+9+Math.random()*12)}}function jx(i,t,e,n,s,terrain){let r=s*.31,o=n+2.84;if(o<.24||n>-.72)return;let a=[],l=[],c=24,h=[[.04,.088],[.54,.068],[.82,.006],[1.04,-.087],[1.32,-o*.47],[1.74,-o]];for(let[f,[d,g]]of h.entries())for(let x=0;x<c;x++){let m=We*x/c,p=r*d*(1+.064*Pt(3*m+t)+.033*Gt(5*m+e)),y=n+g,M=t+p*Gt(m),_=e+p*Pt(m),w=Math.min(1,Gn(23.5-y*y)/Math.hypot(M,_));if(a.push(...tuckSnowFoot(terrain,M*w,y,_*w,1-le.smoothstep(g,-.015,.035))),f){let A=f*c+x,R=f*c+(x+1)%c;l.push(A-c,R-c,A,A,R-c,R)}}let u=new ae;u.setAttribute("position",new $t(a,3)),u.setIndex(l),u.computeVertexNormals(),se(i,u,Ht)}function t_(i){let t=ce?128:168,e=ce?52:60,n=[],s=[];for(let o=0;o<=e;o++)for(let a=0;a<t;a++){let l=a*We/t,c=o/e,h=Gt(l)*c*4.09,u=Pt(l)*c*4.09,f=.74-.491*h+.18*Pt(2*h),d=le.smoothstep(u,f-.64,f+.14),g=-1.478-1.232*d+.047*Pt(h*3+u)*Gt(u*2)+.09*(1-d)*Pt(h*2+u),x=(h-2.079)*.507+(u+1.54)*.862,m=(h+2.096)*.636+(u-.362)*.77,p=-1.414-1.298*le.smoothstep(x,1.24,2.064);if(g=Math.max(g,le.lerp(-2.7,p,le.smoothstep(h,-.22,.54))),h<.32){let U=-.56-2.14*le.smoothstep(m,-.58,.385);g=Math.max(g,le.lerp(-2.7,U,1-le.smoothstep(h,-.95,.32)))}let y=(h-.713)*.556+(u-.022)*.831,M=(h-.604)*.831-(u-.022)*.556,_=Math.max(y-.929,Math.abs(M)-2.87);if(y>-.94){let U=le.smoothstep(_,0,.681),B=-1.396-1.318*U+.029*Pt(h*5+u*2)*U;g=le.lerp(g,B,le.smoothstep(y,-.945,-.688))}let w=Math.min(4.708,Math.sqrt(24.28-g*g));w=le.lerp(w,4.075,le.smoothstep(y,.15,.65));let A=h*w/4.09,R=u*w/4.09,I=(A-.713)*Pt(.59)+(R-.022)*Gt(.59),T=(A-.713)*Gt(.59)-(R-.022)*Pt(.59);if(I>.65){let U=1.485+.075*Pt(T*2.7)+.033*Gt(T*6.2),B=Math.hypot(Math.max(0,Math.abs(T)-2.84),I-.64),z=le.clamp((B-.31)/(U-.95),0,1),G=-1.368-1.346*(z*z*(3-2*z))+.095*Pt(T*5+z*3)*Pt(Qt*z);g=le.lerp(g,G,le.smoothstep(I,.65,.88))}n.push(A,g,R);let b=a+o*t,E=o*t+(a+1)%t;o&&s.push(b-t,E-t,b,b,E-t,E)}for(let o=0;o<t;o++){let a=o*We/t,l=e*t+o,c=e*t+(o+1)%t;n.push(Gt(a)*3.58,-3.419,Pt(a)*3.58),s.push(l,c,l+t,l+t,c,c+t)}// Soften the exposed snowy rim between the road and the mountain cluster.
+if(w<A&&!(M===0&&d>1.7&&y>d-.62&&_===Math.floor((y*9+u*17+90)%3)))shine(x,I,M,.1);if(M===0&&d>1.7&&y>d-.62&&_===Math.floor((y*9+u*17+90)%3)){let T=w<A,b=e[Math.floor(3*w)].color,E=Ee(16777215);E.color.copy(T?b:s);let U=De(x);U.userData.moving=!0,U.add(I),I.material=E;let B=Ue(x,I.position.x,y,g*.52,.194,16751926);B.material.opacity=T?.32:0,n.push({pane:E,halo:B,on:T,tint:b})}else w<A&&M===0&&(Ue(x,I.position.x,y,g*.52,.184,16751926).material.opacity=.29)}}rf=citySeed;
+// Render the soft amber spill from static windows in a single draw.
+const dots=new ae(),pixels={value:1};
+dots.setAttribute('position',new $t(panes,3));
+dots.setAttribute('start',new $t(starts,1));
+const haze=new ii(dots,new Le({transparent:true,depthWrite:false,blending:ai,uniforms:{pixels,uDusk:dusk},
+ vertexShader:'attribute float start; uniform float pixels,uDusk; varying float intensity; void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=.235*pixels;intensity=.205*smoothstep(start,start+.49,uDusk);}',
+ fragmentShader:'varying float intensity; void main(){vec2 q=gl_PointCoord-.5;gl_FragColor=vec4(1.,.61,.21,intensity*exp(-dot(q,q)*21.));}'}));
+haze.onBeforeRender=(renderer,scene,camera)=>{pixels.value=renderer.domElement.width*camera.projectionMatrix.elements[0]*.5};
+haze.renderOrder=4;haze.visible=false;i.add(haze);
+nightWindows=haze;
+let o=n.filter(u=>u.on).length,a=6+Math.random()*5,l=-1,c,h=3;return u=>{if(u<a||n.length<2)return;if(!c){let g=n.filter(p=>p.on).length,x=g<=o-2||g<o+2&&Math.random()<.54,m=n.filter((p,y)=>y!==l&&p.on!==x);c=m[Math.floor(Math.random()*m.length)]??n[(l+1)%n.length],l=n.indexOf(c),h=2.6+Math.random()*1.7}let f=le.smootherstep(u-a,0,h),d=c.on?1-f:f;c.pane.color.copy(s).lerp(c.tint,d),c.halo.material.opacity=.32*d,f===1&&(c.on=!c.on,c=void 0,a=u+9+Math.random()*12)}}function jx(i,t,e,n,s,terrain){let r=s*.31,o=n+2.84;if(o<.24||n>-.72)return;let a=[],l=[],c=24,h=[[.04,.088],[.54,.068],[.82,.006],[1.04,-.087],[1.32,-o*.47],[1.74,-o]];for(let[f,[d,g]]of h.entries())for(let x=0;x<c;x++){let m=We*x/c,p=r*d*(1+.064*Pt(3*m+t)+.033*Gt(5*m+e)),y=n+g,M=t+p*Gt(m),_=e+p*Pt(m),w=Math.min(1,Gn(23.5-y*y)/Math.hypot(M,_));if(a.push(...tuckSnowFoot(terrain,M*w,y,_*w,1-le.smoothstep(g,-.015,.035))),f){let A=f*c+x,R=f*c+(x+1)%c;l.push(A-c,R-c,A,A,R-c,R)}}let u=new ae;u.setAttribute("position",new $t(a,3)),u.setIndex(l),u.computeVertexNormals(),se(i,u,Ht)}function t_(i){let t=ce?128:168,e=ce?52:60,n=[],s=[];for(let o=0;o<=e;o++)for(let a=0;a<t;a++){let l=a*We/t,c=o/e,h=Gt(l)*c*4.09,u=Pt(l)*c*4.09,f=.74-.491*h+.18*Pt(2*h),d=le.smoothstep(u,f-.64,f+.14),g=-1.478-1.232*d+.047*Pt(h*3+u)*Gt(u*2)+.09*(1-d)*Pt(h*2+u),x=(h-2.079)*.507+(u+1.54)*.862,m=(h+2.096)*.636+(u-.362)*.77,p=-1.414-1.298*le.smoothstep(x,1.24,2.064);if(g=Math.max(g,le.lerp(-2.7,p,le.smoothstep(h,-.22,.54))),h<.32){let U=-.56-2.14*le.smoothstep(m,-.58,.385);g=Math.max(g,le.lerp(-2.7,U,1-le.smoothstep(h,-.95,.32)))}let y=(h-.713)*.556+(u-.022)*.831,M=(h-.604)*.831-(u-.022)*.556,_=Math.max(y-.929,Math.abs(M)-2.87);if(y>-.94){let U=le.smoothstep(_,0,.681),B=-1.396-1.318*U+.029*Pt(h*5+u*2)*U;g=le.lerp(g,B,le.smoothstep(y,-.945,-.688))}let w=Math.min(4.708,Math.sqrt(24.28-g*g));w=le.lerp(w,4.075,le.smoothstep(y,.15,.65));let A=h*w/4.09,R=u*w/4.09,I=(A-.713)*Pt(.59)+(R-.022)*Gt(.59),T=(A-.713)*Gt(.59)-(R-.022)*Pt(.59);if(I>.65){let U=1.485+.075*Pt(T*2.7)+.033*Gt(T*6.2),B=Math.hypot(Math.max(0,Math.abs(T)-2.84),I-.64),z=le.clamp((B-.31)/(U-.95),0,1),G=-1.368-1.346*(z*z*(3-2*z))+.095*Pt(T*5+z*3)*Pt(Qt*z);g=le.lerp(g,G,le.smoothstep(I,.65,.88))}n.push(A,g,R);let b=a+o*t,E=o*t+(a+1)%t;o&&s.push(b-t,E-t,b,b,E-t,E)}for(let o=0;o<t;o++){let a=o*We/t,l=e*t+o,c=e*t+(o+1)%t;n.push(Gt(a)*3.58,-3.419,Pt(a)*3.58),s.push(l,c,l+t,l+t,c,c+t)}// Soften the exposed snowy rim between the road and the mountain cluster.
 const snowRim=n.slice();
 const rimWeight=angle=>le.smoothstep(angle,-.84,-.63)*(1-le.smoothstep(angle,-.22,-.07));
 const start=Math.floor(e*.83);
@@ -4516,9 +4535,9 @@ function vergeDrift(parent,ground,x,y,z,w,h,d){
 function mf(i,t,ground){let e=t?2.428:2.395;if(t){Y(i,5795976,0,-.229,0,e*2,.281,1.18,.042),Y(i,Ht,0,-.093,0,e*2,.118,1.309,.047);for(let n=0;n<4;n++){let s=-1.79+n*1.193;for(let r=0;r<12;r++){let o=Qt*(r+.5)/12;Y(i,r%2?11123657:12766937,s+.536*Gt(o),-.824+.536*Pt(o),.418,.159,.178,.349,.011).rotation.z=o}for(let r=0;r<4;r++){let o=s+(r-1.5)*.268;Y(i,8623784,o,-.31,.584,.259,.163,.044)}}for(let n=1;n<4;n++){let s=(n-2)*1.176;Y(i,8558763,s,-1.144,.261,.249,1.575,.587,.019),Y(i,Ht,s,-.861,.382,.298,.086,.479,.016)}for(let n of[-.57,.57]){Lt(i,7900576,[-e,.119,n],[e,.119,n],.017);for(let s=0;s<18;s++)re(i,7440287,-e+s*e*2/17,.04,n,.016,.176,.016,7)}for(let n=-e+.08;n<e;n+=.194)Y(i,At,n,-.013,0,.093,.058,.97);for(let n of[-.321,.321])Y(i,Se,0,.018,n,2*e,.051,.056),Y(i,11058643,0,.042,n,2*e,.017,.068)}else{let n=o=>Math.min(2.94+.36*o,Gn(16.200625000000002-(2.526+o)**2)),s=new dn(2,1.394,1,32);s.rotateX(-Qt/2);let r=s.attributes.position;for(let o=0;o<r.count;o++)r.setX(o,r.getX(o)*n(r.getZ(o))-.048);se(i,s,3487805,0,.009,0);for(let o of[-1,1])for(let a=0;a<9;a++){let l=-.63+a*.156;vergeDrift(i,ground,o*(n(l)-.015)-.048,-.082,l,.125,.098+.015*Gt(4*a),.16)}}}function n_(i,t){let e=[],n=[];i.updateWorldMatrix(!0,!0);let s=new L,r=new L;for(let[u,f,d]of t)s.setFromMatrixPosition(u.matrixWorld),r.setFromMatrixScale(u.parent.matrixWorld),e.push(s.x,s.y,s.z),n.push(f,d*r.x),u.removeFromParent(),u.material.dispose();let o=new ae;o.setAttribute("position",new $t(e,3)),o.setAttribute("params",new $t(n,2));let a={value:0},l={value:1},c=new Le({transparent:!0,depthWrite:!1,blending:ai,uniforms:{clock:a,pixels:l},vertexShader:`attribute vec2 params;uniform float clock,pixels,uDusk;varying float alpha;
  void main(){
   float b=.5+.3*sin(clock*1.24+params.x)+.2*cos(clock*.84+params.x*.38);
-  alpha=(.12+.87*b)*(1.+.32*uDusk);
+  alpha=(.12+.87*b)*(1.-.12*uDusk);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-  gl_PointSize=params.y*pixels*(.52+.88*b)*(1.+.48*uDusk);
+  gl_PointSize=params.y*pixels*(.52+.88*b)*(1.+.15*uDusk);
  }`,fragmentShader:`varying float alpha;void main(){
   vec2 q=gl_PointCoord-.5;
   gl_FragColor=vec4(1.,.647,.227,alpha*exp(-dot(q,q)*32.));
@@ -4747,7 +4766,7 @@ void main(){
  gl_FragColor=vec4(mix(vec3(1.),vec3(.85,.96,1.),sparkle),a*min(1.,mix(alpha,star,sparkle)));}`}),f=new ii(r,u);i.add(f),f.renderOrder=6,f.frustumCulled=!1;function d(y,M){return Math.max(-Gn(Math.max(.02,23.3-y*y-M*M)),-2.61+1.23*(1-le.smoothstep(M,.08-.5*y,.98-.5*y)))}function g(y,M,_){for(let w of l){if(xe()>(w.rest?.79:.28)*y)continue;let A=w.rest?1-.62*le.smoothstep(w.y,-1.7,3.8):1-le.smoothstep(w.y,-1.7,3.8)*1.58;w.rest=!1,w.vy=Math.min(12,w.vy*.24+A*((w.drift?2.8:6.16)*(.46+xe()*1.49)*y+Math.min(1.35,Math.abs(_)*.34))),w.vx=Math.max(-7,Math.min(7,w.vx*.35+(xe()-.5)*9*y-Math.tanh(M)*2.1)),w.vz=(xe()-.5)*8.5*y}}let x=0,m=0;function p(y,M,_,w,A){let R=A-x;x=A;let I=M?-.64*R+m*(1-Math.exp(-M*2.35)):0;m-=I;let T=Gt(I),b=Pt(I);h.px.value=w,h.time.value=y,h.gust.value=_,l.forEach((E,U)=>{if(E.rest&&t.follow(E),!E.rest){let B=E.y,z=E.x;E.x=T*z+b*E.z,E.z=T*E.z-b*z;let H=Math.exp(-M*(1.55+.24*Pt(E.seed)));E.vy=(E.vy+E.rate)*H-E.rate,E.vx=E.vx*H+M*(.24*Gt(y+E.seed)+_*(2.3*Pt(E.seed+y*2)+E.z*2.7)),E.vz=E.vz*H+M*(.21*Pt(y*.8+E.seed)-_*E.x*2.7),E.x+=E.vx*M,E.y+=E.vy*M,E.z+=E.vz*M;let G=Gn(E.x*E.x+E.y*E.y+E.z*E.z);if(G>4.79){let V=E.x/G,j=E.y/G,dt=E.z/G,xt=1.65*Math.max(0,E.vx*V+E.vy*j+E.vz*dt);E.x=V*4.78,E.y=j*4.78,E.z=dt*4.78,E.vx-=xt*V,E.vy-=xt*j,E.vz-=xt*dt}if(!E.drift&&E.vy<0&&t.settle(E,B)){o[3*U]=E.x,o[3*U+1]=E.y,o[3*U+2]=E.z;return}let nt=E.drift?d(E.x,E.z):Math.max(-2.87,-Gn(Math.max(.02,23.3-E.x*E.x-E.z*E.z)));if(E.vy<0&&E.y<=nt)if(E.drift){let V=xe()*We,j=4.57*Gn(xe());E.x=j*Gt(V),E.z=j*Pt(V),E.y=Gn(22.8-j*j),E.vy=-E.rate,E.vx=E.vz=0}else E.layer=0,E.y=nt,E.vx=E.vy=E.vz=0,E.rest=!0}o[3*U]=E.x,o[3*U+1]=E.y,o[3*U+2]=E.z}),r.attributes.position.needsUpdate=!0}return{update:p,lift:g,material:u}}
 // One shared dusk value drives the backdrop, sky, glass and local illumination.
 const dusk={value:0},nightButton=document.getElementById("twilight"),nightDialog=document.getElementById("inspect");
-const treeSites=[],windowGroups=[],pools=[];
+let nightWindows;const treeSites=[],windowGroups=[],pools=[];
 function eveningPane(mesh,color,delay){
  mesh.userData.afterDark={color,delay};
  return mesh;
@@ -4813,7 +4832,7 @@ function illuminate(now){
  const t=e.matches?1:le.smootherstep(now-nightStart,0,2750*Math.abs(nightGoal-fromNight));
  const v=dusk.value=le.lerp(fromNight,nightGoal,t);
  if(t>=1)fromNight=nightGoal;
- previous=v;
+ previous=v;nightWindows.visible=v>.1;
  nightDialog.style.setProperty('--night',v.toFixed(5));
  for(let k=0;k<3;k++){
    lights[k].color.copy(daylight[k]).lerp(blueHour[k],v);
