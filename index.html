@@ -4857,41 +4857,31 @@ baseGlow.material.map=mn(256,256,ctx=>{
 });
 let b=0,E=_?.76:M.matches?.88:1,U=0,B=!1,z=1,H=1,G=0;function nt(){if(B){let D=i.parentElement.clientWidth;z=i.clientWidth/D,H=i.clientHeight/(D*1.08*1.074),G=(1-H)*.5+.037/1.074,b=Math.round(Math.min(ce?1120:1720,D*Math.min(2.15,devicePixelRatio)*E,2500/z,2500/H)),n.setSize(Math.round(b*z),Math.round(b*1.08*1.074*H),!1);return}let v=Math.min(y?1024:1536,Math.round(E*Math.max(i.clientWidth,Math.min(innerHeight*.69,innerWidth*.85))*Math.min(2.15,Math.max(1.6,devicePixelRatio))));(v!==b||i.width!==v||i.height!==Math.round(v*1.08*1.074))&&(b=v,n.setSize(v,Math.round(v*1.08*1.074),!1))}nt();let V=0,j=0,dt=-100,xt=0,Vt=0,Yt=0,ie=0,ee=-1,J=!0,it=0,yt=!1,Dt=0,St=0,Zt=-100,ue=-1,P=1,$={yaw:0,pitch:0,zoom:1,x:0,y:0},Z;
 let inspectOrbit=-1;
-// Degrees around the globe, zoom, elevation, subject position, framing strength.
+// Framing beats for the mobile push-in: train, airplane and ship, then truck.
 const inspectShots=[
- [0,1,0,0,0,0,0],
- [20,1.58,.08,-2.14,.72,.03,.92],
- [60,1.95,.16,-2.14,.72,.03,.97], // Train
- [95,1.56,.23,-1.62,1.22,.13,.8],
- [145,1.69,.13,.23,2.96,.36,.95],
- [187,1.93,.11,.23,2.96,.36,.98], // Plane
- [225,1.72,.24,.55,1.18,.16,.76],
- [258,1.88,.30,.71,-.57,.02,.98],
- [287,1.91,.26,.71,-.57,.02,.98], // Ship
- [324,1.93,.13,1.44,-1.92,2.07,.98], // Truck
- [340,1.56,.07,1.44,-1.92,2.07,.70],
- [360,1,0,0,0,0,0]
+ [0,1,-1.7,.64,.04,0],
+ [.23,1.56,-1.53,.61,.05,.80],
+ [.48,1.81,-.31,1.01,.22,.85],
+ [.66,1.74,.71,-.20,.81,.82],
+ [.80,1.45,1.22,-1.44,1.75,.65],
+ [1,1,0,0,0,0]
 ],inspectTarget=new Ai;
 const inspectMobile=()=>M.matches&&!e.matches;
 function Q(v,D,k,tt,q){inspectOrbit=-1;Object.assign($,{yaw:v,pitch:D,zoom:k,x:tt,y:q}),e.matches&&ct(performance.now())}let K=e.matches?0:-.69,ft=!1;function rt(v,D,k){e.matches||j-dt<.088||(dt=j,R.lift(v,D),w.lift(v,D,k),A.lift(v*.66,D*.32,k*.32))}function ct(v){illuminate(v);let D=e.matches?0:Math.min(.09,Math.max(0,(v-V)/1e3));if(V=v,e.matches||(j+=D),!ft){let Ut=e.matches?1:ue<0?0:le.clamp((v-ue)/P,0,1),Rt=.5+.5*Gt(Math.PI*Ut),mt=K*Rt,Wt=5.16+1.05*Rt+2.55*Pt(Math.PI*Ut)**2;r.position.set(22*Pt(mt),Wt,22*Gt(mt)),r.lookAt(0,-.52,0),Ut===1&&(ue=-1,ft=!0)}u.lerp(d,e.matches?1:1-Math.exp(-D*8));let k=j-dt,tt=e.matches?0:Math.exp(-k*1.11),q=e.matches?0:Pt((j-Zt)*17)*Math.exp(-(j-Zt)*3.49),wt=e.matches?1:1-Math.exp(-D*(yt?ce?19:23:6.7));Yt+=(xt-Yt)*wt,ie+=(Vt-ie)*wt,it+=((yt?1:0)-it)*(e.matches?1:1-Math.exp(-D*(yt?15:9)));let ht=Yt+.64*q,Et=Math.max(0,-ie),Mt=Math.min(.64,.134*it+.315*Et+.15*Math.abs(ht)+.105*Math.abs(ie)+.13*Math.abs(q)),ot=(.46+.095*it)*Yt*(Yt<0?2:1);if(o.rotation.set(.046*ie,ot+.27*q,-.046*ht,"ZXY"),o.position.set(.19*ht,Mt,0),B){if(Z){let Ut=1-le.smoothstep(v,Z.start,Z.start+410);$.yaw=Z.yaw*Ut,$.pitch=Z.pitch*Ut,$.zoom=1+(Z.zoom-1)*Ut,$.x=Z.x*Ut,$.y=Z.y*Ut}let orbitYaw=0,orbitPitch=0,orbitZoom=1,aim=null,aimWeight=0;
 if(inspectOrbit>=0){
- const t=le.clamp((v-inspectOrbit-380)/8200,0,1);
+ const t=le.clamp((v-inspectOrbit-160)/3700,0,1);
  if(t>=1||!inspectMobile())inspectOrbit=-1;
  else{
-  // Ramp up and brake only at the ends. Longitude always moves forward.
-  const ramp=.13;
-  const u=(t<ramp?t*t/(2*ramp):t>1-ramp?1-ramp-(1-t)**2/(2*ramp):t-ramp/2)/(1-ramp);
-  orbitYaw=2*Math.PI*u;
-  const angle=360*u;
+  // Match the opening tour's one-way 40-degree swing and rising arc.
+  orbitYaw=.69*(.5+.5*Gt(Math.PI*t));
+  orbitPitch=.115*Pt(Math.PI*t)**2;
   let k=1;
-  while(k<inspectShots.length-1&&angle>inspectShots[k][0])k++;
-  const from=inspectShots[k-1],to=inspectShots[k],mix=le.smoothstep(angle,from[0],to[0]);
+  while(k<inspectShots.length-1&&t>inspectShots[k][0])k++;
+  const from=inspectShots[k-1],to=inspectShots[k],mix=le.smoothstep(t,from[0],to[0]);
   orbitZoom=le.lerp(from[1],to[1],mix);
-  orbitPitch=le.lerp(from[2],to[2],mix);
-  aim=inspectTarget.set(le.lerp(from[3],to[3],mix),le.lerp(from[4],to[4],mix),le.lerp(from[5],to[5],mix));
-  aimWeight=le.lerp(from[6],to[6],mix);
- }
-}
+  aim=inspectTarget.set(le.lerp(from[2],to[2],mix),le.lerp(from[3],to[3],mix),le.lerp(from[4],to[4],mix));
+  aimWeight=le.lerp(from[5],to[5],mix);
+ }}
 o.rotation.set($.pitch+orbitPitch,$.yaw+orbitYaw,0,"XYZ"),o.position.set(0,0,0);
 r.zoom=$.zoom*orbitZoom;
 let panX=$.x,panY=$.y;
