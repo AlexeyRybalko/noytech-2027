@@ -248,22 +248,14 @@ html:has(#inspect[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#inspect :is(#twilight,#resetView,#closeView),#twilight g{transition:none}}
 /* Desktop controls share a stable hit area, independent of the icon scale. */
 @media(min-width:740px) and (pointer:fine){
- /* One centered row. The gesture is part of the draggable globe button. */
  .open .gift > button:not(#enlarge){margin-bottom:54px}
  #enlarge{width:54px;height:54px;left:calc(50% + 35px);right:auto;bottom:0}
- .open.live .gift button .remind{
-   display:grid;place-items:center;left:calc(50% - 35px);width:108px;height:54px;
-   pointer-events:auto;touch-action:none;opacity:1;cursor:grab;
- }
- .open.live .gift button:not(:active) .remind{display:grid;animation:none}
+ .open.live .gift button:not(:active) .remind{left:calc(50% - 35px);width:108px;height:54px}
  .open:not(.live) .gift #enlarge{left:calc(50% - 27px)}
- .open.live .gift button:active .remind{cursor:grabbing}
- .gift .remind::after{content:"";position:absolute;left:calc(100% + 8px);height:22px;width:1px;background:currentColor;opacity:.28}
- .gift .remind .gesture{width:108px;height:53px;opacity:.75;transition:opacity .2s,color .2s}
+ .gift .remind .gesture{width:108px;height:54px;opacity:.75}
  .gift .remind .swipe{stroke-width:1.45;opacity:.82}
- .gift .remind:hover .gesture,.gift button:active .gesture{opacity:1;color:#925911}
- .gift .remind:hover .device,.gift button:active .device{animation:none}
- #enlarge svg{width:clamp(34px,2.25vw,40px);height:auto;aspect-ratio:1;opacity:1;stroke-width:1.75;filter:drop-shadow(0 1px 2px #fff5e3)}
+ /* Align the lens center (10,10 in a 24-unit viewBox) with the arrows. */
+ #enlarge svg{width:clamp(30px,2vw,35px);translate:0 8.333333%;transform-origin:41.666667% 41.666667%;height:auto;aspect-ratio:1;opacity:1;stroke-width:1.75;filter:drop-shadow(0 1px 2px #fff5e3)}
  #enlarge:is(:hover,:focus-visible) svg{color:#925911;transform:scale(1.1)}
  #enlarge:active svg{transform:scale(.96)}
  #inspect{--edge:max(20px,env(safe-area-inset-right));--step:60px}
@@ -287,9 +279,6 @@ html:has(#inspect[open]){overflow:hidden}
  .open h1{margin-bottom:.7em}
  .open p+p{margin-top:.7em}
 }
-@media(min-width:740px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .open.live .gift button .remind,.open.live .gift button:not(:active) .remind{animation:warmup .55s 1.52s both}
-}
 </style>
 <noscript><style>.closed article{display:block;position:relative;visibility:visible;opacity:1}.closed .hint{display:none}.scrim{opacity:.9}.room{position:absolute;height:55vh}main{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 0}.closed .gift{position:relative;left:auto;top:auto;transform:none;width:min(78vw,50vh)}body{background:#fffcf8}.closed article{width:min(88%,620px);margin:24px auto}.closed h1{font-size:min(5.96vw,42px)}</style></noscript>
 </head>
@@ -299,7 +288,7 @@ html:has(#inspect[open]){overflow:hidden}
 <div class="gift">
 <img class="brand" alt="Noytech" width="160" height="18" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwIDAgMTYwIDE4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMjg3MF83MSkiPgo8cGF0aCBkPSJNMTU0LjcxNiAxLjA5NzE3VjcuMzYzNzRIMTQxLjk1N1YxLjA5NzE3SDEzNy4xOTlWMTcuMDg3N0gxNDEuOTU3VjEwLjgyMTFIMTU0LjcxNlYxNy4wODc3SDE1OS4yNTdWMS4wOTcxN0gxNTQuNzE2WiIgZmlsbD0iIzQzNTU2MyIvPgo8cGF0aCBkPSJNNDIuOTE3OCAwLjY2NDA2MkgzNy45NDQyQzMzLjgzNTYgMC42NjQwNjIgMzAuNTkxOCA0LjMzNzU2IDMwLjU5MTggOC42NTkzMVY5LjUyMzdDMzAuNTkxOCAxMy44NDU0IDMzLjgzNTYgMTcuNTE5IDM3Ljk0NDIgMTcuNTE5SDQyLjkxNzhDNDcuMDI2NCAxNy41MTkgNTAuMjcwMiAxMy44NDU0IDUwLjI3MDIgOS41MjM3VjguNjU5MzFDNTAuMjcwMiA0LjMzNzU2IDQ3LjAyNjQgMC42NjQwNjIgNDIuOTE3OCAwLjY2NDA2MlpNNDYuMTYxNSA5LjMwNzU0QzQ2LjE2MTUgMTEuOTAwNiA0NC4yMTUzIDEzLjg0NTQgNDEuODM2NiAxMy44NDU0SDM5LjAyNTRDMzYuNjQ2NyAxMy44NDU0IDM0LjcwMDUgMTEuNjg0NSAzNC43MDA1IDkuMzA3NTRWOC44NzU0N0MzNC43MDA1IDYuMjgyNDMgMzYuNjQ2NyA0LjEyMTUzIDM5LjAyNTQgNC4xMjE1M0g0MS44MzY2QzQ0LjIxNTMgNC4xMjE1MyA0Ni4xNjE1IDYuMjgyNDMgNDYuMTYxNSA4Ljg3NTQ3VjkuMzA3NTRaIiBmaWxsPSIjNDM1NTYzIi8+CjxwYXRoIGQ9Ik0xMjUuNTI0IDE0LjA2MTVIMTIyLjcxM0MxMjAuMzM0IDE0LjA2MTUgMTE4LjM4OCAxMS45MDA3IDExOC4zODggOS41MjM3VjkuMDkxNUMxMTguMzg4IDYuNDk4NDYgMTIwLjMzNCA0LjMzNzU2IDEyMi43MTMgNC4zMzc1NkgxMjUuNTI0QzEyNy4yNTMgNC4zMzc1NiAxMjguNzY4IDUuNDE4MDMgMTI5LjQxNiA2LjkzMDYzSDEzMy43NDFDMTMyLjg3NyAzLjQ3MzI0IDEzMC4wNjUgMC42NjQwNjIgMTI2LjM4OSAwLjY2NDA2MkgxMjEuNDE1QzExNy4zMDcgMC42NjQwNjIgMTE0LjA2MiA0LjMzNzU2IDExNC4wNjIgOC42NTkzMVY5LjUyMzdDMTE0LjA2MiAxMy44NDU0IDExNy4zMDcgMTcuNTE5IDEyMS40MTUgMTcuNTE5SDEyNi4zODlDMTI5Ljg0OCAxNy41MTkgMTMyLjg3NyAxNC45MjU4IDEzMy43NDEgMTEuMjUyM0gxMjkuNDE2QzEyOC43NjggMTIuNzY1IDEyNy4yNTMgMTQuMDYxNSAxMjUuNTI0IDE0LjA2MTVaIiBmaWxsPSIjNDM1NTYzIi8+CjxwYXRoIGQ9Ik03My4xOTM0IDQuMTIyNDRWNC4zMzg0N0g4MC4xMTMyVjE3LjA4NzdIODQuMDA1NlY0LjMzODQ3SDkwLjcwOTJWMS4wOTcxN0g3My40MDk1TDczLjE5MzQgNC4xMjI0NFoiIGZpbGw9IiM0MzU1NjMiLz4KPHBhdGggZD0iTTk4LjA2MDMgNC4zMzg0N1Y3LjU3OTc4SDExMC4xNzFWMTAuNjA1MUg5OC4wNjAzVjEzLjg0NjNIMTEwLjE3MVYxNy4wODc3SDk0LjE2OFYxLjA5NzE3SDExMC4xNzFWNC4zMzg0N0g5OC4wNjAzWiIgZmlsbD0iIzQzNTU2MyIvPgo8cGF0aCBkPSJNNjEuMzAwMyA3Ljc5NTk0TDU2LjU0MjggMS4wOTcxN0g1MS4xMzY3TDU5LjM1NCAxMS45MDE1VjE3LjA4NzdINjMuMjQ2NVYxMS42ODU1TDYzLjQ2MjggMTEuNDY5M0w3MS4yNDc2IDEuMzEzMzRMNzEuNDYzOCAxLjA5NzE3SDY2LjA1NzdMNjEuMzAwMyA3Ljc5NTk0WiIgZmlsbD0iIzQzNTU2MyIvPgo8cGF0aCBkPSJNMjIuMzc1NSAwLjQ0Nzc1NFYxMS42ODQzQzIyLjM3NTUgMTIuOTgwOCAyMS4wNzggMTQuMjc3NCAxOS4zNDggMTQuMjc3NEMxOC40ODMgMTQuMjc3NCAxNy44MzQyIDE0LjA2MTIgMTcuMTg1NSAxMy42MjlDMTYuNTM2NyAxMy4xOTY4IDE2LjMyMDYgMTIuNTQ4NiAxNi4zMjA2IDExLjkwMDRWNy4zNjI1NkMxNi4zMjA2IDUuNjMzODcgMTUuNDU1NSA0LjEyMTE4IDEzLjk0MTkgMi44MjQ2NUMxMi40MjgxIDEuNTI4MTMgMTAuNDgxOSAwLjg3OTk1NCA4LjMxOTQ5IDAuODc5OTU0QzMuOTk0NTcgMC44Nzk5NTQgMC4zMTgzNTkgMy42ODkgMC4zMTgzNTkgNy4xNDY0VjE3Ljk1MDhINS4yOTE5OVY3LjE0NjRDNS4yOTE5OSA1Ljg0OTg3IDYuNTg5NTIgNC41NTM0NiA4LjMxOTQ5IDQuNTUzNDZDOS4xODQ0NyA0LjU1MzQ2IDkuODMzMjEgNC43Njk1MiAxMC40ODE5IDUuMjAxNjlDMTEuMTMwNiA1LjYzMzg3IDExLjM0NyA2LjI4MjEgMTEuMzQ3IDYuOTMwMzZWMTEuNDY4MUMxMS4zNDcgMTMuMTk2OCAxMi4yMTE5IDE0LjcwOTUgMTMuNzI1NiAxNi4wMDYxQzE1LjIzOTQgMTcuMzAyNiAxNy4xODU1IDE3Ljk1MDggMTkuMzQ4IDE3Ljk1MDhDMjMuNjcyOCAxNy45NTA4IDI3LjM0OTEgMTUuMTQxNyAyNy4zNDkxIDExLjY4NDNWMC40NDc3NTRIMjIuMzc1NVoiIGZpbGw9IiM0MzU1NjMiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8yODcwXzcxIj4KPHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxOCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K">
 <button type="button" aria-controls="letter" aria-expanded="false" aria-label="Открыть поздравление">
-<span class="stage"><span aria-hidden="true" class="remind" title="Потяните в сторону, чтобы повернуть шар"><svg class="gesture" viewBox="0 0 90 44" width="90" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+<span class="stage"><span aria-hidden="true" class="remind"><svg class="gesture" viewBox="0 0 90 44" width="90" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
 <path class="swipe" d="M25 22H13m4-4-4 4 4 4m48-4h12m-4-4 4 4-4 4"/>
 <g class="device">
 <path class="mouse" fill="currentColor" stroke="none" d="M39 13v16l4-4 3.2 6.3 2.2-1.1L45.3 24H51Z"/>
